@@ -34,6 +34,10 @@ describe('GET /', async () => {
     expect(body).toMatch(/<header>.*<\/header><main>.*<\/main><footer>.*<\/footer>/s)
   })
 
+  test('is the current page in the navigation', () => {
+    expect(body).toContain('<a href="/" aria-current="page">')
+  })
+
   test('links to the stylesheet', () => {
     expect(body).toContain('<link rel="stylesheet" href="/styles.css"/>')
   })

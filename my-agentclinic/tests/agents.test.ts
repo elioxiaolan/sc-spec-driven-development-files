@@ -18,8 +18,9 @@ describe('GET /agents', async () => {
   })
 
   test.each(agents)('shows $name with a role and a link', ({ id, name, role }) => {
-    expect(body).toContain(`<a href="/agents/${id}">${escapeHtml(name)}</a>`)
-    expect(body).toContain(escapeHtml(role))
+    expect(body).toContain(
+      `<h2><a href="/agents/${id}">${escapeHtml(name)}</a></h2><p>${escapeHtml(role)}</p>`,
+    )
   })
 
   test('is the current page in the navigation', () => {
@@ -39,6 +40,6 @@ describe('GET /agents/:id', () => {
     expect(body).toContain(`<h1>${escapeHtml(agent.name)}</h1>`)
     expect(body).toContain(escapeHtml(agent.role))
     expect(body).toContain(escapeHtml(agent.bio))
-    expect(body).toContain('<a href="/agents">Back to all agents</a>')
+    expect(body).toContain('href="/agents">Back to all agents</a>')
   })
 })

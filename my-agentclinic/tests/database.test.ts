@@ -58,8 +58,10 @@ describe('seed data', () => {
     )
   })
 
-  test('adds no rows when run again', () => {
+  test('adds no rows and keeps edits when run again', () => {
     const db = openSeededDatabase()
+    db.exec("UPDATE agents SET bio = 'Edited'")
+    db.exec("UPDATE ailments SET description = 'Edited'")
     const agents = listAgents(db)
     const ailments = listAilments(db)
 
@@ -68,20 +70,36 @@ describe('seed data', () => {
     expect(listAgents(db)).toEqual(agents)
     expect(listAilments(db)).toEqual(ailments)
   })
+
+  test('can be completed after a failed attempt', () => {
+    const db = openDatabase(':memory:')
+    // Make the third agent fail, then remove the cause.
+    db.exec(`
+      CREATE TRIGGER fail_third_agent BEFORE INSERT ON agents
+      WHEN (SELECT COUNT(*) FROM agents) = 2
+      BEGIN SELECT RAISE(ABORT, 'Test failure'); END
+    `)
+    expect(() => seed(db)).toThrow('Test failure')
+    db.exec('DROP TRIGGER fail_third_agent')
+
+    seed(db)
+
+    expect(listAgents(db)).toEqual(listAgents(openSeededDatabase()))
+  })
 })
 
 describe('queries', () => {
-  test('list agents and ailments by name', () => {
+  test('list agents and ailments by name, ignoring case', () => {
     const db = openDatabase(':memory:')
     const addAgent = db.prepare("INSERT INTO agents (name, role, bio) VALUES (?, 'Role', 'Bio')")
     const addAilment = db.prepare("INSERT INTO ailments (name, description) VALUES (?, 'Text')")
-    for (const name of ['Beta', 'Alpha', 'Gamma']) {
+    for (const name of ['Beta', 'alpha', 'Gamma']) {
       addAgent.run(name)
       addAilment.run(name)
     }
 
-    expect(listAgents(db).map((agent) => agent.name)).toEqual(['Alpha', 'Beta', 'Gamma'])
-    expect(listAilments(db).map((ailment) => ailment.name)).toEqual(['Alpha', 'Beta', 'Gamma'])
+    expect(listAgents(db).map((agent) => agent.name)).toEqual(['alpha', 'Beta', 'Gamma'])
+    expect(listAilments(db).map((ailment) => ailment.name)).toEqual(['alpha', 'Beta', 'Gamma'])
   })
 
   test('find one agent by ID', () => {

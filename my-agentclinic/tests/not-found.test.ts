@@ -14,6 +14,7 @@ describe('404 page', () => {
     expect(body.startsWith('<!DOCTYPE html>')).toBe(true)
     expect(body).toContain('<title>Page not found | AgentClinic</title>')
     expect(body.match(/<h1/g)).toHaveLength(1)
+    expect(body).not.toContain('aria-current')
     expect(main).toContain('<a href="/">')
     expect(main).toContain('<a href="/agents">')
   })

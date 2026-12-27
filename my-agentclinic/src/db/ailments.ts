@@ -8,6 +8,6 @@ export type Ailment = {
 
 export function listAilments(db: Database): Ailment[] {
   return db
-    .prepare<[], Ailment>('SELECT id, name, description FROM ailments ORDER BY name')
+    .prepare<[], Ailment>('SELECT id, name, description FROM ailments ORDER BY name COLLATE NOCASE')
     .all()
 }

@@ -9,7 +9,7 @@ A phase is done when its result works in the browser at phone, tablet, and deskt
 ## Foundation
 
 - [x] **1. Hello clinic:** Hono serves a responsive home page at `/` in a shared layout with a header, main, and footer, with a development script and route tests.
-- [x] **2. Agents and ailments:** Visitors can browse the clinic's agents and ailments, read from a SQLite database.
+- [ ] **2. Agents and ailments:** Visitors can browse the clinic's agents and ailments, read from a SQLite database.
   - **Database:** SQLite opens at startup and runs numbered migrations, with sample agents and ailments as seed data.
   - **Navigation:** the shared header gains responsive navigation that works on phone, tablet, and desktop.
   - **Agent list:** seeded agents appear at `/agents`.

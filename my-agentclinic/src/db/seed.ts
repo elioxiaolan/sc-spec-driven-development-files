@@ -55,13 +55,18 @@ const ailments: Omit<Ailment, 'id'>[] = [
 
 /** Adds sample data to empty tables, so existing rows are never changed. */
 export function seed(db: Database) {
-  if (listAgents(db).length === 0) {
-    const insert = db.prepare('INSERT INTO agents (name, role, bio) VALUES (?, ?, ?)')
-    for (const { name, role, bio } of agents) insert.run(name, role, bio)
-  }
+  // If seeding fails, the transaction leaves the tables empty for the next try.
+  const addSampleData = db.transaction(() => {
+    if (listAgents(db).length === 0) {
+      const insert = db.prepare('INSERT INTO agents (name, role, bio) VALUES (?, ?, ?)')
+      for (const { name, role, bio } of agents) insert.run(name, role, bio)
+    }
 
-  if (listAilments(db).length === 0) {
-    const insert = db.prepare('INSERT INTO ailments (name, description) VALUES (?, ?)')
-    for (const { name, description } of ailments) insert.run(name, description)
-  }
+    if (listAilments(db).length === 0) {
+      const insert = db.prepare('INSERT INTO ailments (name, description) VALUES (?, ?)')
+      for (const { name, description } of ailments) insert.run(name, description)
+    }
+  })
+
+  addSampleData()
 }

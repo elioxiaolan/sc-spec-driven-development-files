@@ -15,16 +15,18 @@ The tests in `tests/database.test.ts` must confirm that:
 - a new database gets the `agents` and `ailments` tables
 - running the migrations again changes nothing
 - seeding adds at least five agents and five ailments, including the three from the mission
-- seeding again adds no rows
-- lists are ordered by name
+- seeding again adds no rows and keeps edits
+- seeding works after a failed attempt
+- lists are ordered by name, ignoring case
 - finding an unknown agent returns nothing
 
 The route tests must confirm that:
 
-- `GET /agents` returns status 200 and shows every seeded agent's name and role, with a link to each agent's page
+- `GET /agents` returns status 200 and shows every seeded agent's name with its role, and a link to each agent's page
 - `GET /agents/:id` returns status 200 and shows that agent's name, role, and bio
-- `GET /ailments` returns status 200 and shows every seeded ailment's name and description
+- `GET /ailments` returns status 200 and shows every seeded ailment's name with its description
 - `/agents/9999`, `/agents/abc`, and `/nowhere` return status 404 with the friendly HTML page
+- the home page and both lists mark themselves as current in the navigation, and the 404 page marks nothing
 - each page starts with the doctype, and has its own title and exactly one `<h1>`
 
 The tests in `tests/layout.test.tsx` must confirm that:
@@ -63,6 +65,6 @@ Check each page at each width. All content must be visible and readable, with no
 - [x] SQL appears only in `src/db/`, and every value is passed as a bound parameter.
 - [x] `README.md` commands work as written.
 - [x] `specs/tech-stack.md` matches the installed dependencies and the code.
-- [x] Phase 2 is ticked in `specs/roadmap.md`.
+- [ ] Phase 2 is ticked in `specs/roadmap.md`.
 - [ ] `CHANGELOG.md` is up to date.
 - [x] `node_modules/`, `dist/`, and `data/` are not committed.

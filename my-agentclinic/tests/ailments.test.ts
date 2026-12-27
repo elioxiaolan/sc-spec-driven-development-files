@@ -17,7 +17,10 @@ describe('GET /ailments', async () => {
   })
 
   test.each(listAilments(db))('shows $name with its description', ({ name, description }) => {
-    expect(body).toContain(escapeHtml(name))
-    expect(body).toContain(escapeHtml(description))
+    expect(body).toContain(`<h2>${escapeHtml(name)}</h2><p>${escapeHtml(description)}</p>`)
+  })
+
+  test('is the current page in the navigation', () => {
+    expect(body).toContain('<a href="/ailments" aria-current="page">')
   })
 })

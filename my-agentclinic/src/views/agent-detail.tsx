@@ -12,7 +12,7 @@ export function AgentDetail({ agent }: AgentDetailProps) {
       <p class="agent-role">{agent.role}</p>
       <p>{agent.bio}</p>
       <p>
-        <a href="/agents">Back to all agents</a>
+        <a class="back-link" href="/agents">Back to all agents</a>
       </p>
     </Layout>
   )
