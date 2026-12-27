@@ -2,6 +2,16 @@
 
 ## 2026-12-27
 
+- Add a staff dashboard with counts, upcoming appointments, and links to register an agent and book
+- Add a way to cancel upcoming appointments, which stay in the list as cancelled
+- Prevent an agent from being booked twice at the same time
+- Add a form for booking appointments, which recommended therapies link to
+- Add a list of appointments with their agent, therapy, time, and status
+- Recommend therapies for each agent's ailments, and show which therapies treat which ailments
+- Add a page listing the clinic's therapies
+- Show each agent's ailments on its page, with a form for recording another
+- Add a form for registering agents
+- Mark roadmap phases 3 to 12 as the MVP, and add its spec: plan, requirements, and validation
 - Restart the development server when a migration file is added
 - Add header navigation that marks the current page
 - Add a friendly 404 page for unknown agents and paths
