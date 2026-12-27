@@ -24,3 +24,16 @@ export function listAppointments(db: Database): Appointment[] {
     )
     .all()
 }
+
+type Booking = {
+  agentId: number
+  therapyId: number
+  startsAt: string
+}
+
+export function bookAppointment(db: Database, { agentId, therapyId, startsAt }: Booking) {
+  db.prepare(
+    `INSERT INTO appointments (agent_id, therapy_id, starts_at, status)
+     VALUES (?, ?, ?, 'booked')`,
+  ).run(agentId, therapyId, startsAt)
+}

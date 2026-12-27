@@ -11,6 +11,11 @@ export function AppointmentList({ appointments }: AppointmentListProps) {
     <Layout title="Appointments" currentPath="/appointments">
       <h1>Appointments</h1>
       <p>Each one lasts an hour, whatever the human says.</p>
+      <p>
+        <a class="button" href="/appointments/new">
+          Book an appointment
+        </a>
+      </p>
       {appointments.length === 0 ? (
         <p>No appointments yet.</p>
       ) : (

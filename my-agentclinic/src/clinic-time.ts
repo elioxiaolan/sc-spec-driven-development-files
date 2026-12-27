@@ -23,3 +23,10 @@ const formatter = new Intl.DateTimeFormat('en-GB', {
 export function formatClinicTime(time: string): string {
   return formatter.format(new Date(`${time}Z`))
 }
+
+/** Checks for a complete, real date and time. For example, 30 February fails. */
+export function isClinicTime(text: string): boolean {
+  const date = new Date(`${text}Z`)
+  // Impossible dates become invalid or roll over, so they no longer match.
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 16) === text
+}
