@@ -15,11 +15,13 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
 - `GET /` returns status 200 and a complete HTML page containing:
   - a doctype, `lang="en"`, character set, and viewport meta tag
   - the title `AgentClinic`
-  - a `<main>` element holding the heading and tagline
+  - a link to the stylesheet at `/styles.css`
+  - a `<header>` with the site name, a `<main>` holding the heading and tagline, and a `<footer>` with a short note
   - one `<h1>` reading `AgentClinic`
   - the tagline: "Relief for AI agents from their humans."
+- `GET /styles.css` returns the base stylesheet from `public/styles.css`.
 - `npm run dev` starts the server and restarts it when source files change.
-- `npm test` runs one route test, for `/`.
+- `npm test` runs the route tests, for `/` and `/styles.css`.
 - `npm run typecheck` checks both `src/` and `tests/`.
 - `npm run build` still compiles `src/` to `dist/`.
 
@@ -27,7 +29,7 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
 
 | Item | Where it belongs |
 | --- | --- |
-| Header, navigation, footer, and CSS | Phase 2 |
+| Navigation, and checking the layout on phone and desktop | Phase 2 |
 | Database | Phase 3 |
 | Custom 404 page | Phase 5 |
 | Final home page copy and visuals | Phase 18 |
@@ -37,14 +39,16 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
 
 Agreed with the user:
 
-- **Page content:** heading and tagline only, with no CSS or links.
-- **Work split:** five small task groups, with the minimal home page as its own group.
+- **Page content:** heading and tagline, inside a shared layout with a header, main, and footer. The layout and base CSS were moved here from phase 2.
+- **Work split:** six small task groups, with the minimal home page and the main layout as their own groups.
 - **Merge check:** automated checks plus a manual browser check.
 
 Technical defaults chosen while writing this spec:
 
 - **Separate app and server.** `src/app.tsx` exports the Hono app; `src/index.ts` starts it. Tests can then call `app.request()` without opening a port.
 - **Route in `app.tsx`, page in `src/views/home.tsx`.** One route does not need a `routes/` file yet. That folder starts with the first feature.
+- **One layout, three subcomponents, each in its own file.** `Layout` (`src/views/layout.tsx`) owns the HTML document and uses `Header` (`header.tsx`), `Main` (`main.tsx`), and `Footer` (`footer.tsx`) from the same folder. Pages supply only their content.
+- **Plain CSS file.** Node.js cannot import CSS, so the app imports Hono's `serveStatic` to serve the file, and the layout links to it.
 - **Hono JSX.** TypeScript uses `jsx: "react-jsx"` with `jsxImportSource: "hono/jsx"`.
 - **ES modules.** Set `"type": "module"`, `module: "NodeNext"`, and `target: "ES2022"`, replacing the older CommonJS and ES2016 settings. Relative imports therefore end in `.js`.
 - **Port 3000,** which the `PORT` environment variable can override.

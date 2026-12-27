@@ -1,0 +1,65 @@
+:root {
+  --color-background: #f6faf9;
+  --color-surface: #ffffff;
+  --color-text: #1d2b2a;
+  --color-muted: #536664;
+  --color-accent: #0f766e;
+  --color-border: #d5e3e1;
+  --page-width: 60rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* Center the content while backgrounds stay full width. */
+header,
+main,
+footer {
+  width: 100%;
+  padding: 1rem max(1rem, calc((100% - var(--page-width)) / 2));
+}
+
+header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* Fill the spare height so the footer sits at the bottom. */
+main {
+  flex: 1;
+  padding-block: 3rem;
+}
+
+footer {
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+header p,
+footer p {
+  margin: 0;
+}
+
+.site-name {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}

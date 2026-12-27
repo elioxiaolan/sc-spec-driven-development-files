@@ -24,7 +24,7 @@ Do the groups in order. Each one leaves the project in a working state. Scope an
 ## 3. Minimal home page
 
 1. Create `src/views/home.tsx`, a `Home` component that renders the complete HTML document: `lang`, character set, viewport, and title.
-2. In its body, add a `<main>` containing the `<h1>` and the tagline from the requirements. Add no CSS, links, or other content.
+2. In its body, add a `<main>` containing the `<h1>` and the tagline from the requirements. Add no other content yet; group 6 adds the layout and CSS.
 3. In `src/app.tsx`, replace the placeholder with the `Home` page. Add the doctype explicitly, because Hono JSX does not.
 
 **Check:** `npm run typecheck` and `npm run build` pass.
@@ -43,3 +43,14 @@ Do the groups in order. Each one leaves the project in a working state. Scope an
 3. Add install, development, and test commands to `README.md`.
 4. Add `@types/node` to `specs/tech-stack.md`, and correct anything else there that no longer matches.
 5. Work through [validation.md](validation.md), then tick phase 1 in `specs/roadmap.md`.
+
+## 6. Main layout and stylesheet
+
+1. Create `public/styles.css` with the base styles, using custom properties for colors.
+2. In `src/app.tsx`, import `serveStatic` from `@hono/node-server/serve-static` and serve `public/styles.css` at `/styles.css`.
+3. Create three subcomponents in `src/views/`, each in its own file: `header.tsx` (site name), `main.tsx` (wraps the page content), and `footer.tsx` (short note).
+4. Create `src/views/layout.tsx`, a `Layout` component that renders the HTML document, links to `/styles.css`, and places `Header`, `Main`, and `Footer` in the body.
+5. Change `Home` to render only its heading and tagline inside `Layout`.
+6. Extend `tests/home.test.ts` to check the header, main, footer, and stylesheet link, and that `/styles.css` is served as CSS.
+
+**Check:** `npm run typecheck`, `npm test`, and `npm run build` pass, and the styled page appears in the browser. Then work through [validation.md](validation.md) again.

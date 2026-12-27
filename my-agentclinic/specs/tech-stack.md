@@ -6,14 +6,17 @@
 | --- | --- | --- |
 | Language | TypeScript, strict mode | Requested by engineering; already configured |
 | Runtime | Node.js 22 or later | Current development environment |
-| Web framework | Hono with `@hono/node-server` | Small, TypeScript-first, few concepts to learn |
+| Node types | `@types/node` 22 | Type definitions matching the oldest supported Node.js version |
+| Web framework | Hono 4 with `@hono/node-server` | Small, TypeScript-first, few concepts to learn |
 | Pages | Hono server-side JSX | Type-checked pages with no separate frontend build |
 | Styling | Plain CSS with custom properties | Attractive in modern browsers without extra tooling |
 | Database | SQLite through `better-sqlite3` | One local file, no server to run |
-| Tests | Vitest | TypeScript support with little setup |
+| Tests | Vitest 4 with Vite 6 | TypeScript support with little setup |
 | Development server | `tsx watch` | Runs TypeScript directly and restarts on change |
 
 Hono is less widely used than Express or Next.js. We accept that trade-off against Mary's request for a popular stack because its small size suits very small phases.
+
+Hono 5, Vitest 5, and Vite 7 or later need Node.js 22.12 or newer. We stay on the versions above so that any Node.js 22 release works. Vite is listed as a direct dependency only to hold it at version 6.
 
 ## Conventions
 
