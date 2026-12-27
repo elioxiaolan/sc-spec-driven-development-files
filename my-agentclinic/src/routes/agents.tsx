@@ -1,7 +1,7 @@
 import type { Database } from 'better-sqlite3'
 import { Hono } from 'hono'
-import { type AgentInput, addAgent, findAgent, listAgents } from '../db/agents.js'
-import { listAgentAilments } from '../db/ailments.js'
+import { type Agent, type AgentInput, addAgent, findAgent, listAgents } from '../db/agents.js'
+import { listAgentAilments, listAilments, recordAilment } from '../db/ailments.js'
 import { AgentDetail } from '../views/agent-detail.js'
 import { type AgentErrors, AgentForm } from '../views/agent-form.js'
 import { AgentList } from '../views/agent-list.js'
@@ -35,10 +35,42 @@ export function agentRoutes(db: Database) {
     const agent = findAgent(db, Number(c.req.param('id')))
     if (!agent) return c.notFound()
 
-    return c.html(<AgentDetail agent={agent} ailments={listAgentAilments(db, agent.id)} />)
+    return c.html(renderAgent(db, agent))
+  })
+
+  routes.post('/:id{[0-9]+}/ailments', async (c) => {
+    const agent = findAgent(db, Number(c.req.param('id')))
+    if (!agent) return c.notFound()
+
+    const form = await c.req.parseBody()
+    const ailmentId = Number(readText(form.ailment))
+
+    if (!listAilments(db).some((ailment) => ailment.id === ailmentId)) {
+      return c.html(renderAgent(db, agent, 'Choose an ailment from the list.'), 422)
+    }
+    if (listAgentAilments(db, agent.id).some((ailment) => ailment.id === ailmentId)) {
+      return c.html(renderAgent(db, agent, 'This ailment is already recorded.'), 422)
+    }
+
+    recordAilment(db, agent.id, ailmentId)
+    return c.redirect(`/agents/${agent.id}`, 303)
   })
 
   return routes
+}
+
+function renderAgent(db: Database, agent: Agent, ailmentError?: string) {
+  const ailments = listAgentAilments(db, agent.id)
+  const recordedIds = ailments.map((ailment) => ailment.id)
+
+  return (
+    <AgentDetail
+      agent={agent}
+      ailments={ailments}
+      otherAilments={listAilments(db).filter(({ id }) => !recordedIds.includes(id))}
+      ailmentError={ailmentError}
+    />
+  )
 }
 
 function validateAgent({ name, role, bio }: AgentInput): AgentErrors {

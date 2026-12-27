@@ -23,3 +23,10 @@ export function listAgentAilments(db: Database, agentId: number): Ailment[] {
     )
     .all(agentId)
 }
+
+export function recordAilment(db: Database, agentId: number, ailmentId: number) {
+  db.prepare('INSERT INTO agent_ailments (agent_id, ailment_id) VALUES (?, ?)').run(
+    agentId,
+    ailmentId,
+  )
+}
