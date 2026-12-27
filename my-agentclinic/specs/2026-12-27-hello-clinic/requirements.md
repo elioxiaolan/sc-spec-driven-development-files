@@ -32,9 +32,9 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
 | Item | Where it belongs |
 | --- | --- |
 | Navigation | Phase 2 |
-| Database | Phase 3 |
+| Database | Phase 2 |
 | Custom 404 page | Phase 2 |
-| Final home page copy and visuals | Phase 15 |
+| Final home page copy and visuals | Phase 14 |
 | Production start script and deployment | Not planned |
 
 ## Decisions
@@ -56,4 +56,4 @@ Technical defaults chosen while writing this spec:
 - **Hono JSX.** TypeScript uses `jsx: "react-jsx"` with `jsxImportSource: "hono/jsx"`.
 - **ES modules.** Set `"type": "module"`, `module: "NodeNext"`, and `target: "ES2022"`, replacing the older CommonJS and ES2016 settings. Relative imports therefore end in `.js`.
 - **Port 3000,** which the `PORT` environment variable can override.
-- **Only the dependencies this phase needs.** `better-sqlite3` waits for phase 3.
+- **Only the dependencies this phase needs.** `better-sqlite3` waits for phase 2.
