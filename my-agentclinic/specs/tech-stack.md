@@ -48,6 +48,7 @@ Hono 5, Vitest 5, and Vite 7 or later need Node.js 22.12 or newer. We stay on th
 src/
   index.ts        starts the server
   app.tsx         creates the Hono app for a database and mounts routes
+  clinic-time.ts  reads and formats appointment times
   routes/         one file per feature
   views/          layout and page components
   db/             connection, queries, migrations, seed data

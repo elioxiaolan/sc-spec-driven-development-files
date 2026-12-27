@@ -6,9 +6,9 @@ The branch can be merged when every item below is checked.
 
 Start from a clean install with `npm ci`.
 
-- [ ] `npm run validate` passes. It runs type checking, then the Vitest tests.
-- [ ] `npm run build` passes, and `dist/` contains no test files.
-- [ ] The tests use in-memory databases only, and do not create or change `data/agentclinic.db`.
+- [x] `npm run validate` passes. It runs type checking, then the Vitest tests.
+- [x] `npm run build` passes, and `dist/` contains no test files.
+- [x] The tests use in-memory databases only, and do not create or change `data/agentclinic.db`.
 
 ### Database
 
@@ -51,9 +51,9 @@ They must also confirm that:
 
 To prove the tests can fail, temporarily make each change below, see a test fail, then restore it.
 
-- [ ] A test fails when the conflict check is removed from the booking route.
-- [ ] A test fails when recommendations ignore the agent's ailments.
-- [ ] A test fails when the dashboard includes cancelled appointments.
+- [x] A test fails when the conflict check is removed from the booking route.
+- [x] A test fails when recommendations ignore the agent's ailments.
+- [x] A test fails when the dashboard includes cancelled appointments.
 
 ## Walkthrough
 
@@ -93,12 +93,12 @@ Check each page at each width. All content must be visible and readable, with no
 
 ## Review
 
-- [ ] The change contains nothing listed as out of scope in [requirements.md](requirements.md).
-- [ ] In `src/`, SQL appears only in `src/db/`, and every value is passed as a bound parameter.
-- [ ] No dependencies were added.
-- [ ] `README.md` commands work as written.
-- [ ] `specs/tech-stack.md` matches the code.
+- [x] The change contains nothing listed as out of scope in [requirements.md](requirements.md).
+- [x] In `src/`, SQL appears only in `src/db/`, and every value is passed as a bound parameter.
+- [x] No dependencies were added.
+- [x] `README.md` commands work as written.
+- [x] `specs/tech-stack.md` matches the code.
 - [ ] The phase 2 [validation](../2026-12-27-agents-and-ailments/validation.md) is complete, and phase 2 is ticked in `specs/roadmap.md`.
 - [ ] Phases 3 to 12 are ticked in `specs/roadmap.md`.
 - [ ] `CHANGELOG.md` is up to date.
-- [ ] `node_modules/`, `dist/`, and `data/` are not committed.
+- [x] `node_modules/`, `dist/`, and `data/` are not committed.

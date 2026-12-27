@@ -19,6 +19,6 @@ npm run validate   # run type checking and tests; must pass before merging
 npm run build      # compile src/ to dist/
 ```
 
-The server creates its database at `data/agentclinic.db` and fills it with sample data. To reset the data, stop the server, delete the `data` folder, and start the server again.
+The server creates its database at `data/agentclinic.db` and fills it with sample data. To reset the data, stop the server, delete the `data` folder, and start the server again. The sample appointments are dated from the day the data is created, so reset it to get upcoming ones again.
 
 Set `PORT` to use a different port, for example `PORT=3001 npm run dev`.
