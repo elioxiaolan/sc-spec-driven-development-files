@@ -62,4 +62,13 @@ Do the groups in order. Each one leaves the project in a working state. Scope an
 3. Add tests for the language, character set, viewport, and single heading, replacing the manual check of the page source.
 4. Create `tests/layout.test.tsx`, which renders `Header`, `Main`, `Footer`, and `Layout` directly, so later pages can rely on them.
 
-**Check:** `npm run validate` and `npm run build` pass. Then work through [validation.md](validation.md) again.
+**Check:** `npm run validate` and `npm run build` pass.
+
+## 8. Responsive design
+
+1. In `public/styles.css`, make the base styles suit phones, with custom properties for the page gutter, main spacing, and heading size.
+2. Add `min-width` media queries at `40rem` and `64rem` that change those properties.
+3. Let long words wrap so they cannot cause horizontal scrolling.
+4. Extend `tests/home.test.ts` to check the exact viewport settings and that the stylesheet has both breakpoints.
+
+**Check:** `npm run validate` and `npm run build` pass, and the page fits at 320px, 768px, and 1280px wide. Then work through [validation.md](validation.md) again.

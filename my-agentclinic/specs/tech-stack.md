@@ -25,8 +25,19 @@ Hono 5, Vitest 5, and Vite 7 or later need Node.js 22.12 or newer. We stay on th
 - Keep schema changes in numbered SQL migration files.
 - Keep database access separate from routes and page components.
 - Validate form input on the server.
-- Use semantic HTML, labelled form fields, and layouts that work on phones and desktops.
+- Use semantic HTML and labelled form fields.
+- Follow the responsive design rules below on every page.
 - Support current versions of Chrome, Edge, Firefox, and Safari.
+
+## Responsive design
+
+- Write mobile-first CSS: base styles suit phones, and `min-width` media queries add to them.
+- Use two breakpoints: `40rem` (640px) for tablets and `64rem` (1024px) for desktops. Add another only when a phase's spec explains why.
+- Support widths from 320px up, with no horizontal page scrolling.
+- Use relative units and flexible layouts (flexbox or grid), not fixed widths.
+- Show the same content and features at every size.
+- Let wide content, such as tables, stack or scroll inside its own container.
+- Make buttons, form fields, and navigation links at least 44px tall.
 
 ## Proposed layout
 
@@ -47,6 +58,8 @@ Use Vitest tests to validate every phase. Cover each automated check in a phase'
 
 - `npm test` runs the Vitest tests once.
 - `npm run validate` runs type checking, then the tests. It must pass before a phase is merged.
+
+Check every new or changed page in a browser at 320px, 768px, and 1280px wide. Vitest does not render CSS, so this is a manual check in each phase's `validation.md`.
 
 Test routes through Hono's `app.request()`, using a temporary or in-memory database.
 

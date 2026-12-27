@@ -20,6 +20,7 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
   - one `<h1>` reading `AgentClinic`
   - the tagline: "Relief for AI agents from their humans."
 - `GET /styles.css` returns the base stylesheet from `public/styles.css`.
+- The page follows the [responsive design rules](../tech-stack.md#responsive-design): it is usable from 320px wide up, without horizontal scrolling, and its spacing and heading size adapt at the `40rem` and `64rem` breakpoints.
 - `npm run dev` starts the server and restarts it when source files change.
 - `npm test` runs the route tests, for `/` and `/styles.css`, and the layout component tests.
 - `npm run typecheck` checks both `src/` and `tests/`.
@@ -30,7 +31,7 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
 
 | Item | Where it belongs |
 | --- | --- |
-| Navigation, and checking the layout on phone and desktop | Phase 2 |
+| Navigation | Phase 2 |
 | Database | Phase 3 |
 | Custom 404 page | Phase 5 |
 | Final home page copy and visuals | Phase 18 |
@@ -41,7 +42,8 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
 Agreed with the user:
 
 - **Page content:** heading and tagline, inside a shared layout with a header, main, and footer. The layout and base CSS were moved here from phase 2.
-- **Work split:** seven small task groups, with the minimal home page, the main layout, and validation as their own groups.
+- **Responsive design:** required for the whole product, starting with this page.
+- **Work split:** eight small task groups, with the minimal home page, the main layout, validation, and responsive design as their own groups.
 - **Merge check:** `npm run validate` and the build, plus a manual browser check for what tests cannot show.
 
 Technical defaults chosen while writing this spec:
@@ -50,6 +52,7 @@ Technical defaults chosen while writing this spec:
 - **Route in `app.tsx`, page in `src/views/home.tsx`.** One route does not need a `routes/` file yet. That folder starts with the first feature.
 - **One layout, three subcomponents, each in its own file.** `Layout` (`src/views/layout.tsx`) owns the HTML document and uses `Header` (`header.tsx`), `Main` (`main.tsx`), and `Footer` (`footer.tsx`) from the same folder. Pages supply only their content.
 - **Plain CSS file.** Node.js cannot import CSS, so the app imports Hono's `serveStatic` to serve the file, and the layout links to it.
+- **Breakpoints change custom properties.** Media queries set new values for spacing and heading size in one place, so component rules are not repeated.
 - **Hono JSX.** TypeScript uses `jsx: "react-jsx"` with `jsxImportSource: "hono/jsx"`.
 - **ES modules.** Set `"type": "module"`, `module: "NodeNext"`, and `target: "ES2022"`, replacing the older CommonJS and ES2016 settings. Relative imports therefore end in `.js`.
 - **Port 3000,** which the `PORT` environment variable can override.

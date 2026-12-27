@@ -13,12 +13,12 @@ The tests in `tests/home.test.ts` must confirm that `GET /`:
 
 - returns status 200 with an HTML content type
 - starts with `<!DOCTYPE html>`
-- sets `lang="en"`, a character set, a viewport meta tag, and the `AgentClinic` title
+- sets `lang="en"`, a character set, a viewport that follows the device width, and the `AgentClinic` title
 - has exactly one `<h1>`, reading `AgentClinic`, inside `<main>` with the tagline
 - places the header, main, and footer in that order
 - links to `/styles.css`
 
-They must also confirm that `GET /styles.css` returns status 200 with a CSS content type.
+They must also confirm that `GET /styles.css` returns status 200 with a CSS content type and contains the `40rem` and `64rem` breakpoints.
 
 The tests in `tests/layout.test.tsx` must confirm that:
 
@@ -38,6 +38,7 @@ These are manual because the tests cannot show them.
 - [ ] `npm run dev` starts without errors and logs its URL.
 - [ ] `http://localhost:3000` shows the heading and tagline, and the tab title is `AgentClinic`.
 - [ ] The page is styled, with a header above the content and a footer below it. It has no navigation or other content.
+- [ ] At 320px, 768px, and 1280px wide, all content is visible and readable with no horizontal scrolling. Spacing and heading size grow with the width.
 - [ ] After editing `public/styles.css` and saving, a manual refresh shows the change. Restore it afterwards.
 - [ ] The browser console shows no errors from the page. A missing `favicon.ico` is acceptable.
 - [ ] After editing the tagline and saving, the server restarts and a manual refresh shows the change. Restore the tagline afterwards.

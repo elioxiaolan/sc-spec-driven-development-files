@@ -24,7 +24,7 @@ AgentClinic is a teaching and demo project: a small, real, working application t
 | --- | --- | --- |
 | Mary, engineering | A reliable site on a popular TypeScript stack, with a dashboard for agents and staff | Strict TypeScript, tested routes, dashboard phases in the roadmap |
 | Susan, product | Agents, ailments, therapies, and appointment booking | One small group of roadmap phases per feature |
-| Steve, marketing | An attractive site that works well in modern browsers | Shared layout and styles from the first phases, checked in every phase |
+| Steve, marketing | An attractive site that works well in modern browsers | Responsive layout and shared styles from the first phases, checked in every phase |
 
 ## Principles
 
@@ -32,6 +32,7 @@ AgentClinic is a teaching and demo project: a small, real, working application t
 2. **Always demoable.** Every phase ends with a working app and something to show.
 3. **Specs first.** Specs change before code does.
 4. **Playful copy, serious code.** Jokes belong in the content, not in the implementation.
+5. **Responsive by default.** Every page is fully usable on phones, tablets, and desktops.
 
 ## Out of scope
 

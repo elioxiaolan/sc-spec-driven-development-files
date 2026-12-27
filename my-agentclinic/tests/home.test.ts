@@ -14,7 +14,9 @@ describe('GET /', async () => {
   test('sets the language, character set, viewport, and title', () => {
     expect(body).toContain('<html lang="en">')
     expect(body).toContain('<meta charset="utf-8"/>')
-    expect(body).toContain('<meta name="viewport"')
+    expect(body).toContain(
+      '<meta name="viewport" content="width=device-width, initial-scale=1"/>',
+    )
     expect(body).toContain('<title>AgentClinic</title>')
   })
 
@@ -35,11 +37,17 @@ describe('GET /', async () => {
   })
 })
 
-describe('GET /styles.css', () => {
-  test('returns the stylesheet', async () => {
-    const response = await app.request('/styles.css')
+describe('GET /styles.css', async () => {
+  const response = await app.request('/styles.css')
+  const css = await response.text()
 
+  test('returns the stylesheet', () => {
     expect(response.status).toBe(200)
     expect(response.headers.get('content-type')).toContain('text/css')
+  })
+
+  test('adapts to tablet and desktop widths', () => {
+    expect(css).toContain('@media (min-width: 40rem)')
+    expect(css).toContain('@media (min-width: 64rem)')
   })
 })

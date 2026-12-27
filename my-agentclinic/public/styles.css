@@ -6,6 +6,28 @@
   --color-accent: #0f766e;
   --color-border: #d5e3e1;
   --page-width: 60rem;
+
+  /* Phone sizes. The media queries below adapt them to wider screens. */
+  --page-gutter: 1rem;
+  --main-spacing: 2rem;
+  --heading-size: 2rem;
+}
+
+/* Tablet */
+@media (min-width: 40rem) {
+  :root {
+    --page-gutter: 2rem;
+    --main-spacing: 3rem;
+    --heading-size: 2.5rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 64rem) {
+  :root {
+    --main-spacing: 4rem;
+    --heading-size: 3rem;
+  }
 }
 
 * {
@@ -21,6 +43,7 @@ body {
   color: var(--color-text);
   font-family: system-ui, sans-serif;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 /* Center the content while backgrounds stay full width. */
@@ -28,7 +51,7 @@ header,
 main,
 footer {
   width: 100%;
-  padding: 1rem max(1rem, calc((100% - var(--page-width)) / 2));
+  padding: 1rem max(var(--page-gutter), calc((100% - var(--page-width)) / 2));
 }
 
 header {
@@ -39,7 +62,7 @@ header {
 /* Fill the spare height so the footer sits at the bottom. */
 main {
   flex: 1;
-  padding-block: 3rem;
+  padding-block: var(--main-spacing);
 }
 
 footer {
@@ -60,6 +83,6 @@ footer p {
 
 h1 {
   margin: 0 0 0.5rem;
-  font-size: 2.5rem;
+  font-size: var(--heading-size);
   line-height: 1.2;
 }

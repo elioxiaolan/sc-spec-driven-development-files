@@ -2,12 +2,14 @@
 
 Phases are deliberately very small. Do them in order, one at a time. Each data feature is a thin slice from database to page.
 
-A phase is done when its result works in the browser, `npm run validate` passes, and these specs still match the code.
+Every page follows the [responsive design rules](tech-stack.md#responsive-design) from the phase that adds it.
+
+A phase is done when its result works in the browser at phone, tablet, and desktop widths, `npm run validate` passes, and these specs still match the code.
 
 ## Foundation
 
-- [x] **1. Hello clinic:** Hono serves a home page at `/`, with a development script and route tests.
-- [ ] **2. Shared layout:** Header, navigation, footer, and base CSS apply to the home page on phone and desktop.
+- [x] **1. Hello clinic:** Hono serves a responsive home page at `/` in a shared layout with a header, main, and footer, with a development script and route tests.
+- [ ] **2. Navigation:** The shared header gains responsive navigation that works on phone, tablet, and desktop.
 - [ ] **3. Database:** SQLite opens at startup and runs numbered migrations.
 
 ## Agents
@@ -42,4 +44,4 @@ A phase is done when its result works in the browser, `npm run validate` passes,
 ## Polish
 
 - [ ] **18. Landing page:** Final home page copy and visuals, with a clear path to booking.
-- [ ] **19. Browser and accessibility pass:** Check supported browsers, keyboard use, contrast, and small screens.
+- [ ] **19. Browser and accessibility pass:** Check supported browsers, keyboard use, contrast, and a final responsive review of every page.
