@@ -2,7 +2,7 @@ import type { Database } from 'better-sqlite3'
 import { Hono } from 'hono'
 import { isClinicTime, toClinicTime } from '../clinic-time.js'
 import { findAgent, listAgents } from '../db/agents.js'
-import { bookAppointment, listAppointments } from '../db/appointments.js'
+import { bookAppointment, hasBookingAt, listAppointments } from '../db/appointments.js'
 import { listTherapies } from '../db/therapies.js'
 import {
   type AppointmentErrors,
@@ -71,6 +71,9 @@ function validateAppointment(
   if (!isClinicTime(startsAt)) errors.startsAt = 'Enter a real date and time.'
   else if (!startsAt.endsWith(':00')) errors.startsAt = 'Choose a time on the hour, such as 10:00.'
   else if (startsAt <= now) errors.startsAt = 'Choose a time in the future.'
+  else if (hasBookingAt(db, Number(agent), startsAt)) {
+    errors.startsAt = 'This agent already has an appointment at that time.'
+  }
 
   return errors
 }

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { toClinicTime } from '../src/clinic-time.js'
 import { addAgent } from '../src/db/agents.js'
-import { listAppointments } from '../src/db/appointments.js'
+import { bookAppointment, listAppointments } from '../src/db/appointments.js'
 import { listTherapies } from '../src/db/therapies.js'
 import { createTestApp, postForm } from './test-app.js'
 
@@ -108,5 +108,48 @@ describe('POST /appointments', () => {
     expect(body).toContain(`<option value="${valid.therapy}" selected="">`)
     expect(body).toContain('value="&quot;&gt;&lt;b&gt;"')
     expect(body).not.toContain('<b>')
+  })
+})
+
+describe('booking conflicts', () => {
+  test('are rejected with a message on the time', async () => {
+    const { app, db, valid } = setUp()
+    await postForm(app, '/appointments', valid)
+    const before = listAppointments(db)
+
+    // Another therapy at the same time is still a conflict.
+    const therapy = String(listTherapies(db)[1].id)
+    const response = await postForm(app, '/appointments', { ...valid, therapy })
+
+    expect(response.status).toBe(422)
+    expect(await response.text()).toContain(
+      'id="startsAt-error">This agent already has an appointment at that time.</p>',
+    )
+    expect(listAppointments(db)).toEqual(before)
+  })
+
+  test('do not affect other agents or other times', async () => {
+    const { app, db, valid } = setUp()
+    const other = String(addAgent(db, { name: 'Pong', role: 'Role', bio: 'Bio' }))
+    await postForm(app, '/appointments', valid)
+
+    const sameTime = await postForm(app, '/appointments', { ...valid, agent: other })
+    const nextHour = await postForm(app, '/appointments', {
+      ...valid,
+      startsAt: `${nextYear}-06-01T11:00`,
+    })
+
+    expect(sameTime.status).toBe(303)
+    expect(nextHour.status).toBe(303)
+  })
+
+  test('are also prevented by the database, except after a cancellation', () => {
+    const { db, agentId, therapy } = setUp()
+    const booking = { agentId, therapyId: therapy.id, startsAt }
+    bookAppointment(db, booking)
+    expect(() => bookAppointment(db, booking)).toThrow('UNIQUE')
+
+    db.prepare("UPDATE appointments SET status = 'cancelled' WHERE agent_id = ?").run(agentId)
+    expect(() => bookAppointment(db, booking)).not.toThrow()
   })
 })

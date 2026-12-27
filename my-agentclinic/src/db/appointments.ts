@@ -37,3 +37,14 @@ export function bookAppointment(db: Database, { agentId, therapyId, startsAt }: 
      VALUES (?, ?, ?, 'booked')`,
   ).run(agentId, therapyId, startsAt)
 }
+
+/** Checks whether an agent has an active booking at a given time. */
+export function hasBookingAt(db: Database, agentId: number, startsAt: string): boolean {
+  const booking = db
+    .prepare(
+      `SELECT 1 FROM appointments
+       WHERE agent_id = ? AND starts_at = ? AND status = 'booked'`,
+    )
+    .get(agentId, startsAt)
+  return booking !== undefined
+}
