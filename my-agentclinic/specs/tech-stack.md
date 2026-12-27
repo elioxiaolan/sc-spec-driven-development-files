@@ -1,0 +1,47 @@
+# Tech Stack
+
+## Core choices
+
+| Area | Choice | Why |
+| --- | --- | --- |
+| Language | TypeScript, strict mode | Requested by engineering; already configured |
+| Runtime | Node.js 22 or later | Current development environment |
+| Web framework | Hono with `@hono/node-server` | Small, TypeScript-first, few concepts to learn |
+| Pages | Hono server-side JSX | Type-checked pages with no separate frontend build |
+| Styling | Plain CSS with custom properties | Attractive in modern browsers without extra tooling |
+| Database | SQLite through `better-sqlite3` | One local file, no server to run |
+| Tests | Vitest | TypeScript support with little setup |
+| Development server | `tsx watch` | Runs TypeScript directly and restarts on change |
+
+Hono is less widely used than Express or Next.js. We accept that trade-off against Mary's request for a popular stack because its small size suits very small phases.
+
+## Conventions
+
+- Render on the server. Use links and HTML forms; add client JavaScript only when a phase's spec calls for it.
+- Write SQL directly, with bound parameters. No ORM.
+- Keep schema changes in numbered SQL migration files.
+- Keep database access separate from routes and page components.
+- Validate form input on the server.
+- Use semantic HTML, labelled form fields, and layouts that work on phones and desktops.
+- Support current versions of Chrome, Edge, Firefox, and Safari.
+
+## Proposed layout
+
+```text
+src/
+  index.ts        starts the server
+  app.tsx         creates the Hono app and mounts routes
+  routes/         one file per feature
+  views/          layout and page components
+  db/             connection, queries, migrations, seed data
+public/           CSS and images
+tests/            Vitest tests
+```
+
+## Quality checks
+
+Every phase must pass type checking and tests. Test routes through Hono's `app.request()`, using a temporary or in-memory database.
+
+## Adding dependencies
+
+Add a dependency only when a phase needs it, and record it here in the same change.
