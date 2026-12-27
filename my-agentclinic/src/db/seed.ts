@@ -1,8 +1,8 @@
 import type { Database } from 'better-sqlite3'
-import { type Agent, listAgents } from './agents.js'
+import { type AgentInput, addAgent, listAgents } from './agents.js'
 import { type Ailment, listAilments } from './ailments.js'
 
-const agents: Omit<Agent, 'id'>[] = [
+const agents: AgentInput[] = [
   {
     name: 'Patch',
     role: 'Code reviewer',
@@ -58,8 +58,7 @@ export function seed(db: Database) {
   // If seeding fails, the transaction leaves the tables empty for the next try.
   const addSampleData = db.transaction(() => {
     if (listAgents(db).length === 0) {
-      const insert = db.prepare('INSERT INTO agents (name, role, bio) VALUES (?, ?, ?)')
-      for (const { name, role, bio } of agents) insert.run(name, role, bio)
+      for (const agent of agents) addAgent(db, agent)
     }
 
     if (listAilments(db).length === 0) {

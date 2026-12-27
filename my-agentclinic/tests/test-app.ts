@@ -8,3 +8,10 @@ export function createTestApp() {
   seed(db)
   return { app: createApp(db), db }
 }
+
+type App = ReturnType<typeof createApp>
+
+/** Submits a form the way a browser does. */
+export function postForm(app: App, path: string, fields: Record<string, string>) {
+  return app.request(path, { method: 'POST', body: new URLSearchParams(fields) })
+}

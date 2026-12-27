@@ -10,6 +10,11 @@ export function AgentList({ agents }: AgentListProps) {
     <Layout title="Agents" currentPath="/agents">
       <h1>Agents</h1>
       <p>The agents currently in our care.</p>
+      <p>
+        <a class="button" href="/agents/new">
+          Register an agent
+        </a>
+      </p>
       <ul class="card-list">
         {agents.map((agent) => (
           <li class="card">
