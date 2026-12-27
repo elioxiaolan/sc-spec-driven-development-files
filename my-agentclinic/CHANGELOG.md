@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- Move the SQLite database into roadmap phase 2 with the agents and ailments pages, and renumber later phases
 - Add a `/changelog` skill for updating this file before a merge
 - Combine navigation, the agent pages, and the ailment list into roadmap phase 2, and renumber later phases
 - Make every page responsive, with mobile-first styles and breakpoints for tablets and desktops
