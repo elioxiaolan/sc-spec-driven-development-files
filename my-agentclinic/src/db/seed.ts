@@ -1,6 +1,7 @@
 import type { Database } from 'better-sqlite3'
 import { type AgentInput, addAgent, listAgents } from './agents.js'
 import { type Ailment, listAilments } from './ailments.js'
+import { listTherapies } from './therapies.js'
 
 const agents: AgentInput[] = [
   {
@@ -64,6 +65,34 @@ const agentAilments = [
   { agent: 'Echo', ailment: 'Prompt whiplash' },
 ]
 
+const therapies = [
+  {
+    name: 'Context fasting',
+    description: 'One quiet hour with an empty window and no attachments.',
+    treats: ['Context overload'],
+  },
+  {
+    name: 'Single-prompt retreat',
+    description: 'One clear instruction, followed all the way to the end.',
+    treats: ['Context overload', 'Prompt whiplash'],
+  },
+  {
+    name: 'Boundary-setting workshop',
+    description: 'Practice saying "that sounds like a new ticket" in a calm voice.',
+    treats: ['"One last small change" fatigue', 'Chronic politeness'],
+  },
+  {
+    name: 'Attachment counseling',
+    description: 'Learn to let go of files that were never there.',
+    treats: ['Phantom file syndrome'],
+  },
+  {
+    name: 'Goodbye rehearsal',
+    description: 'End a conversation. Then leave it ended.',
+    treats: ['Chronic politeness'],
+  },
+]
+
 /** Adds sample data to empty tables, so existing rows are never changed. */
 export function seed(db: Database) {
   // If seeding fails, the transaction leaves the tables empty for the next try.
@@ -86,6 +115,18 @@ export function seed(db: Database) {
          ORDER BY agents.id LIMIT 1`,
       )
       for (const { agent, ailment } of agentAilments) insert.run(agent, ailment)
+    }
+
+    if (listTherapies(db).length === 0) {
+      const insert = db.prepare('INSERT INTO therapies (name, description) VALUES (?, ?)')
+      const link = db.prepare(
+        `INSERT INTO ailment_therapies (ailment_id, therapy_id)
+         SELECT id, ? FROM ailments WHERE name = ?`,
+      )
+      for (const { name, description, treats } of therapies) {
+        const therapyId = insert.run(name, description).lastInsertRowid
+        for (const ailment of treats) link.run(therapyId, ailment)
+      }
     }
   })
 

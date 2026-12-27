@@ -13,16 +13,17 @@ describe('Header', () => {
     expect(output).not.toContain('<h1')
   })
 
-  test('links to the home, agents, and ailments pages', () => {
+  test('links to each main page', () => {
     const output = String(<Header />)
 
     expect(output).toContain('<nav')
     expect(output).toContain('<a href="/">Home</a>')
     expect(output).toContain('<a href="/agents">Agents</a>')
     expect(output).toContain('<a href="/ailments">Ailments</a>')
+    expect(output).toContain('<a href="/therapies">Therapies</a>')
   })
 
-  test.each(['/', '/agents', '/ailments'])('marks only %s as the current page', (path) => {
+  test.each(['/', '/agents', '/ailments', '/therapies'])('marks only %s as the current page', (path) => {
     const output = String(<Header currentPath={path} />)
 
     expect(output).toContain(`<a href="${path}" aria-current="page">`)
