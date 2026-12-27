@@ -12,9 +12,11 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.13",
+    "better-sqlite3": "^12.11.1",
     "hono": "^4.13.28"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^22.20.8",
     "tsx": "^4.23.16",
     "typescript": "^5.5.3",

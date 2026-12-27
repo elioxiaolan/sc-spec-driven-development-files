@@ -6,9 +6,9 @@ The branch can be merged when every item below is checked.
 
 Start from a clean install with `npm ci`.
 
-- [ ] `npm run validate` passes. It runs type checking, then the Vitest tests.
-- [ ] `npm run build` passes, and `dist/` contains no test files.
-- [ ] The tests use in-memory databases only, and do not create or change `data/agentclinic.db`.
+- [x] `npm run validate` passes. It runs type checking, then the Vitest tests.
+- [x] `npm run build` passes, and `dist/` contains no test files.
+- [x] The tests use in-memory databases only, and do not create or change `data/agentclinic.db`.
 
 The tests in `tests/database.test.ts` must confirm that:
 
@@ -34,7 +34,7 @@ The tests in `tests/layout.test.tsx` must confirm that:
 
 To prove the tests can fail, temporarily remove `role` from the agent list, see a test fail, then restore it.
 
-- [ ] A test fails when the role is missing.
+- [x] A test fails when the role is missing.
 
 ## Browser check
 
@@ -59,10 +59,10 @@ Check each page at each width. All content must be visible and readable, with no
 
 ## Review
 
-- [ ] The change contains nothing listed as out of scope in [requirements.md](requirements.md).
-- [ ] SQL appears only in `src/db/`, and every value is passed as a bound parameter.
-- [ ] `README.md` commands work as written.
-- [ ] `specs/tech-stack.md` matches the installed dependencies and the code.
-- [ ] Phase 2 is ticked in `specs/roadmap.md`.
+- [x] The change contains nothing listed as out of scope in [requirements.md](requirements.md).
+- [x] SQL appears only in `src/db/`, and every value is passed as a bound parameter.
+- [x] `README.md` commands work as written.
+- [x] `specs/tech-stack.md` matches the installed dependencies and the code.
+- [x] Phase 2 is ticked in `specs/roadmap.md`.
 - [ ] `CHANGELOG.md` is up to date.
-- [ ] `node_modules/`, `dist/`, and `data/` are not committed.
+- [x] `node_modules/`, `dist/`, and `data/` are not committed.

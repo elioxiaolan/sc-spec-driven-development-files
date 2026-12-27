@@ -10,13 +10,16 @@
 | Web framework | Hono 4 with `@hono/node-server` | Small, TypeScript-first, few concepts to learn |
 | Pages | Hono server-side JSX | Type-checked pages with no separate frontend build |
 | Styling | Plain CSS with custom properties | Attractive in modern browsers without extra tooling |
-| Database | SQLite through `better-sqlite3` | One local file, no server to run |
+| Database | SQLite through `better-sqlite3` 12 | One local file, no server to run |
+| Database types | `@types/better-sqlite3` 7.6 | Type definitions, which the library does not include |
 | Tests | Vitest 4 with Vite 6 | TypeScript support with little setup |
 | Development server | `tsx watch` | Runs TypeScript directly and restarts on change |
 
 Hono is less widely used than Express or Next.js. We accept that trade-off against Mary's request for a popular stack because its small size suits very small phases.
 
 Hono 5, Vitest 5, and Vite 7 or later need Node.js 22.12 or newer. We stay on the versions above so that any Node.js 22 release works. Vite is listed as a direct dependency only to hold it at version 6.
+
+`better-sqlite3` stays on version 12 because 13.2.0 crashes on Node.js 22.6.0.
 
 ## Conventions
 
@@ -39,15 +42,16 @@ Hono 5, Vitest 5, and Vite 7 or later need Node.js 22.12 or newer. We stay on th
 - Let wide content, such as tables, stack or scroll inside its own container.
 - Make buttons, form fields, and navigation links at least 44px tall.
 
-## Proposed layout
+## Layout
 
 ```text
 src/
   index.ts        starts the server
-  app.tsx         creates the Hono app and mounts routes
+  app.tsx         creates the Hono app for a database and mounts routes
   routes/         one file per feature
   views/          layout and page components
   db/             connection, queries, migrations, seed data
+data/             local database file, created at startup and not committed
 public/           CSS and images
 tests/            Vitest tests
 ```

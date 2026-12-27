@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import { app } from '../src/app.js'
+import { createTestApp } from './test-app.js'
+
+const { app } = createTestApp()
 
 describe('GET /', async () => {
   const response = await app.request('/')

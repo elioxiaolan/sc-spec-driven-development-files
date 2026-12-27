@@ -12,6 +12,22 @@ describe('Header', () => {
     // Each page supplies its own <h1>, so the header must not add one.
     expect(output).not.toContain('<h1')
   })
+
+  test('links to the home, agents, and ailments pages', () => {
+    const output = String(<Header />)
+
+    expect(output).toContain('<nav')
+    expect(output).toContain('<a href="/">Home</a>')
+    expect(output).toContain('<a href="/agents">Agents</a>')
+    expect(output).toContain('<a href="/ailments">Ailments</a>')
+  })
+
+  test.each(['/', '/agents', '/ailments'])('marks only %s as the current page', (path) => {
+    const output = String(<Header currentPath={path} />)
+
+    expect(output).toContain(`<a href="${path}" aria-current="page">`)
+    expect(output.match(/aria-current/g)).toHaveLength(1)
+  })
 })
 
 describe('Main', () => {
@@ -46,5 +62,12 @@ describe('Layout', () => {
     expect(output.split(String(<Header />))).toHaveLength(2)
     expect(output.match(/<main>/g)).toHaveLength(1)
     expect(output.split(String(<Footer />))).toHaveLength(2)
+  })
+
+  test('adds the site name to a page title', () => {
+    const titled = String(<Layout title="Agents">Test</Layout>)
+
+    expect(titled).toContain('<title>Agents | AgentClinic</title>')
+    expect(output).toContain('<title>AgentClinic</title>')
   })
 })
