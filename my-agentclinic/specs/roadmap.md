@@ -2,6 +2,8 @@
 
 Phases are deliberately small. Do them in order, one at a time. Phase 2 is larger: it combines the first browsing pages with the database behind them. From phase 3 on, each data feature is a thin slice from database to page.
 
+Phases 3 to 12 make up the MVP. They share one branch and one [spec](2026-12-27-mvp/requirements.md), but are still built and committed in order, one at a time.
+
 Every page follows the [responsive design rules](tech-stack.md#responsive-design) from the phase that adds it.
 
 A phase is done when its result works in the browser at phone, tablet, and desktop widths, `npm run validate` passes, and these specs still match the code.
