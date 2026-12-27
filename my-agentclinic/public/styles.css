@@ -180,6 +180,19 @@ h2 {
   margin: 0;
 }
 
+.card .card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.status {
+  font-weight: 700;
+}
+
+.status-cancelled {
+  color: var(--color-muted);
+}
+
 .card .card-note {
   margin-top: 0.5rem;
   color: var(--color-muted);

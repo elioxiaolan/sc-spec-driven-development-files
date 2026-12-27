@@ -3,6 +3,7 @@ const links = [
   { path: '/agents', label: 'Agents' },
   { path: '/ailments', label: 'Ailments' },
   { path: '/therapies', label: 'Therapies' },
+  { path: '/appointments', label: 'Appointments' },
 ]
 
 type HeaderProps = {

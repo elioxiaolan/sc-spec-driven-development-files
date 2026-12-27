@@ -1,0 +1,26 @@
+import type { Database } from 'better-sqlite3'
+
+export type Appointment = {
+  id: number
+  agentId: number
+  agentName: string
+  therapyName: string
+  /** Clinic time, such as 2027-01-04T10:00. */
+  startsAt: string
+  status: 'booked' | 'cancelled'
+}
+
+const selectAppointments = `
+  SELECT appointments.id, agents.id AS agentId, agents.name AS agentName,
+    therapies.name AS therapyName, starts_at AS startsAt, status
+  FROM appointments
+  JOIN agents ON agents.id = agent_id
+  JOIN therapies ON therapies.id = therapy_id`
+
+export function listAppointments(db: Database): Appointment[] {
+  return db
+    .prepare<[], Appointment>(
+      `${selectAppointments} ORDER BY starts_at, agents.name COLLATE NOCASE, appointments.id`,
+    )
+    .all()
+}
