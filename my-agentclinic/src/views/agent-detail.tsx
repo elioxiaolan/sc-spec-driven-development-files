@@ -1,5 +1,6 @@
 import type { Agent } from '../db/agents.js'
 import type { Ailment } from '../db/ailments.js'
+import type { TherapyMatch } from '../db/therapies.js'
 import { errorAttributes, FormField } from './form-field.js'
 import { Layout } from './layout.js'
 
@@ -9,6 +10,7 @@ type AgentDetailProps = {
   /** Ailments that the agent does not have yet. */
   otherAilments: Ailment[]
   ailmentError?: string
+  recommendedTherapies: TherapyMatch[]
 }
 
 export function AgentDetail({
@@ -16,6 +18,7 @@ export function AgentDetail({
   ailments,
   otherAilments,
   ailmentError,
+  recommendedTherapies,
 }: AgentDetailProps) {
   return (
     <Layout title={agent.name}>
@@ -57,6 +60,21 @@ export function AgentDetail({
             Record ailment
           </button>
         </form>
+      )}
+
+      <h2>Recommended therapies</h2>
+      {recommendedTherapies.length === 0 ? (
+        <p>Nothing to recommend yet. Record an ailment to see what helps.</p>
+      ) : (
+        <ul class="card-list">
+          {recommendedTherapies.map((therapy) => (
+            <li class="card">
+              <h3>{therapy.name}</h3>
+              <p>{therapy.description}</p>
+              <p class="card-note">Helps with: {therapy.ailmentNames}</p>
+            </li>
+          ))}
+        </ul>
       )}
 
       <p>

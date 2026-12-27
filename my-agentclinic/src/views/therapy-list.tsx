@@ -1,8 +1,8 @@
-import type { Therapy } from '../db/therapies.js'
+import type { TherapyMatch } from '../db/therapies.js'
 import { Layout } from './layout.js'
 
 type TherapyListProps = {
-  therapies: Therapy[]
+  therapies: TherapyMatch[]
 }
 
 export function TherapyList({ therapies }: TherapyListProps) {
@@ -15,6 +15,7 @@ export function TherapyList({ therapies }: TherapyListProps) {
           <li class="card">
             <h2>{therapy.name}</h2>
             <p>{therapy.description}</p>
+            {therapy.ailmentNames && <p class="card-note">Helps with: {therapy.ailmentNames}</p>}
           </li>
         ))}
       </ul>

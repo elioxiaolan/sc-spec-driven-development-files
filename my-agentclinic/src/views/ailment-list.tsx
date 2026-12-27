@@ -1,8 +1,8 @@
-import type { Ailment } from '../db/ailments.js'
+import type { AilmentMatch } from '../db/ailments.js'
 import { Layout } from './layout.js'
 
 type AilmentListProps = {
-  ailments: Ailment[]
+  ailments: AilmentMatch[]
 }
 
 export function AilmentList({ ailments }: AilmentListProps) {
@@ -15,6 +15,7 @@ export function AilmentList({ ailments }: AilmentListProps) {
           <li class="card">
             <h2>{ailment.name}</h2>
             <p>{ailment.description}</p>
+            {ailment.therapyNames && <p class="card-note">Treated with: {ailment.therapyNames}</p>}
           </li>
         ))}
       </ul>

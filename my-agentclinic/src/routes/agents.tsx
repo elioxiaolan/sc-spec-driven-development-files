@@ -2,6 +2,7 @@ import type { Database } from 'better-sqlite3'
 import { Hono } from 'hono'
 import { type Agent, type AgentInput, addAgent, findAgent, listAgents } from '../db/agents.js'
 import { listAgentAilments, listAilments, recordAilment } from '../db/ailments.js'
+import { listRecommendedTherapies } from '../db/therapies.js'
 import { AgentDetail } from '../views/agent-detail.js'
 import { type AgentErrors, AgentForm } from '../views/agent-form.js'
 import { AgentList } from '../views/agent-list.js'
@@ -69,6 +70,7 @@ function renderAgent(db: Database, agent: Agent, ailmentError?: string) {
       ailments={ailments}
       otherAilments={listAilments(db).filter(({ id }) => !recordedIds.includes(id))}
       ailmentError={ailmentError}
+      recommendedTherapies={listRecommendedTherapies(db, agent.id)}
     />
   )
 }

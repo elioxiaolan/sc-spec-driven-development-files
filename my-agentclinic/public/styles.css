@@ -180,6 +180,12 @@ h2 {
   margin: 0;
 }
 
+.card .card-note {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
 .agent-role {
   margin-top: 0;
   color: var(--color-muted);
