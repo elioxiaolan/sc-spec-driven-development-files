@@ -224,6 +224,15 @@ h2 {
   text-decoration: underline;
 }
 
+.button-secondary {
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.card form {
+  margin-top: 0.5rem;
+}
+
 form {
   max-width: 32rem;
 }

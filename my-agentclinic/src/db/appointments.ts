@@ -48,3 +48,22 @@ export function hasBookingAt(db: Database, agentId: number, startsAt: string): b
     .get(agentId, startsAt)
   return booking !== undefined
 }
+
+export function findAppointment(db: Database, id: number): Appointment | undefined {
+  return db
+    .prepare<[number], Appointment>(`${selectAppointments} WHERE appointments.id = ?`)
+    .get(id)
+}
+
+/** An active appointment that has not started yet. */
+export function isUpcoming({ status, startsAt }: Appointment, now: string): boolean {
+  return status === 'booked' && startsAt > now
+}
+
+/** Cancels an upcoming appointment. Any other appointment stays as it is. */
+export function cancelAppointment(db: Database, id: number, now: string) {
+  db.prepare(
+    `UPDATE appointments SET status = 'cancelled'
+     WHERE id = ? AND status = 'booked' AND starts_at > ?`,
+  ).run(id, now)
+}

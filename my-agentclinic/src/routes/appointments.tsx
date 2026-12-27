@@ -2,7 +2,13 @@ import type { Database } from 'better-sqlite3'
 import { Hono } from 'hono'
 import { isClinicTime, toClinicTime } from '../clinic-time.js'
 import { findAgent, listAgents } from '../db/agents.js'
-import { bookAppointment, hasBookingAt, listAppointments } from '../db/appointments.js'
+import {
+  bookAppointment,
+  cancelAppointment,
+  findAppointment,
+  hasBookingAt,
+  listAppointments,
+} from '../db/appointments.js'
 import { listTherapies } from '../db/therapies.js'
 import {
   type AppointmentErrors,
@@ -24,7 +30,9 @@ export function appointmentRoutes(db: Database) {
     />
   )
 
-  routes.get('/', (c) => c.html(<AppointmentList appointments={listAppointments(db)} />))
+  routes.get('/', (c) =>
+    c.html(<AppointmentList appointments={listAppointments(db)} now={toClinicTime(new Date())} />),
+  )
 
   // Links can choose an agent and therapy: /appointments/new?agent=1&therapy=2
   routes.get('/new', (c) => {
@@ -49,6 +57,14 @@ export function appointmentRoutes(db: Database) {
       therapyId: Number(values.therapy),
       startsAt: values.startsAt,
     })
+    return c.redirect('/appointments', 303)
+  })
+
+  routes.post('/:id{[0-9]+}/cancel', (c) => {
+    const appointment = findAppointment(db, Number(c.req.param('id')))
+    if (!appointment) return c.notFound()
+
+    cancelAppointment(db, appointment.id, toClinicTime(new Date()))
     return c.redirect('/appointments', 303)
   })
 
