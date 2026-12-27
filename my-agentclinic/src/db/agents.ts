@@ -29,3 +29,7 @@ export function addAgent(db: Database, { name, role, bio }: AgentInput): number 
     .run(name, role, bio)
   return Number(result.lastInsertRowid)
 }
+
+export function countAgents(db: Database): number {
+  return db.prepare<[], number>('SELECT COUNT(*) FROM agents').pluck().get() ?? 0
+}

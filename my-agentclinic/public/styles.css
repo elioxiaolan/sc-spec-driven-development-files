@@ -199,6 +199,26 @@ h2 {
   font-size: 0.875rem;
 }
 
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.counts dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
 .agent-role {
   margin-top: 0;
   color: var(--color-muted);

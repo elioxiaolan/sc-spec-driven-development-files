@@ -47,3 +47,8 @@ export function recordAilment(db: Database, agentId: number, ailmentId: number) 
     ailmentId,
   )
 }
+
+/** Counts recorded ailments: one for each agent and ailment pair. */
+export function countRecordedAilments(db: Database): number {
+  return db.prepare<[], number>('SELECT COUNT(*) FROM agent_ailments').pluck().get() ?? 0
+}

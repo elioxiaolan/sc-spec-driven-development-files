@@ -67,3 +67,14 @@ export function cancelAppointment(db: Database, id: number, now: string) {
      WHERE id = ? AND status = 'booked' AND starts_at > ?`,
   ).run(id, now)
 }
+
+/** Lists active appointments that have not started yet, soonest first. */
+export function listUpcomingAppointments(db: Database, now: string): Appointment[] {
+  return db
+    .prepare<[string], Appointment>(
+      `${selectAppointments}
+       WHERE status = 'booked' AND starts_at > ?
+       ORDER BY starts_at, agents.name COLLATE NOCASE, appointments.id`,
+    )
+    .all(now)
+}
