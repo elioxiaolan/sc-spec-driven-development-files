@@ -33,8 +33,8 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
 | --- | --- |
 | Navigation | Phase 2 |
 | Database | Phase 3 |
-| Custom 404 page | Phase 5 |
-| Final home page copy and visuals | Phase 18 |
+| Custom 404 page | Phase 2 |
+| Final home page copy and visuals | Phase 15 |
 | Production start script and deployment | Not planned |
 
 ## Decisions
