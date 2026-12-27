@@ -2,7 +2,7 @@
 
 ## Goal
 
-Hono serves a home page at `/`, with a development script and one route test. See phase 1 in the [roadmap](../roadmap.md).
+Hono serves a home page at `/`, with a development script and route tests. See phase 1 in the [roadmap](../roadmap.md).
 
 ## Context
 
@@ -21,8 +21,9 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
   - the tagline: "Relief for AI agents from their humans."
 - `GET /styles.css` returns the base stylesheet from `public/styles.css`.
 - `npm run dev` starts the server and restarts it when source files change.
-- `npm test` runs the route tests, for `/` and `/styles.css`.
+- `npm test` runs the route tests, for `/` and `/styles.css`, and the layout component tests.
 - `npm run typecheck` checks both `src/` and `tests/`.
+- `npm run validate` runs type checking, then the tests.
 - `npm run build` still compiles `src/` to `dist/`.
 
 ## Out of scope
@@ -40,8 +41,8 @@ It follows the [mission](../mission.md) principles "Readable over clever" and "A
 Agreed with the user:
 
 - **Page content:** heading and tagline, inside a shared layout with a header, main, and footer. The layout and base CSS were moved here from phase 2.
-- **Work split:** six small task groups, with the minimal home page and the main layout as their own groups.
-- **Merge check:** automated checks plus a manual browser check.
+- **Work split:** seven small task groups, with the minimal home page, the main layout, and validation as their own groups.
+- **Merge check:** `npm run validate` and the build, plus a manual browser check for what tests cannot show.
 
 Technical defaults chosen while writing this spec:
 

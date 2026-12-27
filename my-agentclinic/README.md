@@ -15,6 +15,7 @@ npm install        # install dependencies
 npm run dev        # start the server at http://localhost:3000 and restart on changes
 npm test           # run the tests
 npm run typecheck  # check types in src/ and tests/
+npm run validate   # run type checking and tests; must pass before merging
 npm run build      # compile src/ to dist/
 ```
 

@@ -53,4 +53,13 @@ Do the groups in order. Each one leaves the project in a working state. Scope an
 5. Change `Home` to render only its heading and tagline inside `Layout`.
 6. Extend `tests/home.test.ts` to check the header, main, footer, and stylesheet link, and that `/styles.css` is served as CSS.
 
-**Check:** `npm run typecheck`, `npm test`, and `npm run build` pass, and the styled page appears in the browser. Then work through [validation.md](validation.md) again.
+**Check:** `npm run typecheck`, `npm test`, and `npm run build` pass, and the styled page appears in the browser.
+
+## 7. Validation with Vitest
+
+1. Add a `validate` script that runs `typecheck`, then `test`, and list it in `README.md`.
+2. Split `tests/home.test.ts` into small named tests that match the automated checks in [validation.md](validation.md).
+3. Add tests for the language, character set, viewport, and single heading, replacing the manual check of the page source.
+4. Create `tests/layout.test.tsx`, which renders `Header`, `Main`, `Footer`, and `Layout` directly, so later pages can rely on them.
+
+**Check:** `npm run validate` and `npm run build` pass. Then work through [validation.md](validation.md) again.

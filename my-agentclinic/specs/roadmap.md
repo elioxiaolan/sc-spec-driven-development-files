@@ -2,11 +2,11 @@
 
 Phases are deliberately very small. Do them in order, one at a time. Each data feature is a thin slice from database to page.
 
-A phase is done when its result works in the browser, type checking and tests pass, and these specs still match the code.
+A phase is done when its result works in the browser, `npm run validate` passes, and these specs still match the code.
 
 ## Foundation
 
-- [x] **1. Hello clinic:** Hono serves a home page at `/`, with a development script and one route test.
+- [x] **1. Hello clinic:** Hono serves a home page at `/`, with a development script and route tests.
 - [ ] **2. Shared layout:** Header, navigation, footer, and base CSS apply to the home page on phone and desktop.
 - [ ] **3. Database:** SQLite opens at startup and runs numbered migrations.
 

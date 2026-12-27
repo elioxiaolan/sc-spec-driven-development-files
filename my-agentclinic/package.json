@@ -7,7 +7,8 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "dev": "tsx watch src/index.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "validate": "npm run typecheck && npm test"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.13",

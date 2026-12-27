@@ -43,7 +43,12 @@ tests/            Vitest tests
 
 ## Quality checks
 
-Every phase must pass type checking and tests. Test routes through Hono's `app.request()`, using a temporary or in-memory database.
+Use Vitest tests to validate every phase. Cover each automated check in a phase's `validation.md` with a test in `tests/` where practical, and keep manual checks for what a test cannot show, such as appearance.
+
+- `npm test` runs the Vitest tests once.
+- `npm run validate` runs type checking, then the tests. It must pass before a phase is merged.
+
+Test routes through Hono's `app.request()`, using a temporary or in-memory database.
 
 ## Adding dependencies
 

@@ -6,28 +6,37 @@ The branch can be merged when every item below is checked.
 
 Start from a clean install with `npm ci`.
 
-- [x] `npm run typecheck` passes.
-- [x] `npm test` passes, including the route tests for `/` and `/styles.css`.
+- [x] `npm run validate` passes. It runs type checking, then the Vitest tests.
 - [x] `npm run build` passes, and `dist/` contains no test files.
 
-The route test must confirm that `GET /`:
+The tests in `tests/home.test.ts` must confirm that `GET /`:
 
 - returns status 200 with an HTML content type
 - starts with `<!DOCTYPE html>`
-- contains the `AgentClinic` title, the `AgentClinic` heading, and the tagline
-- contains a header, main, and footer, and a link to `/styles.css`
+- sets `lang="en"`, a character set, a viewport meta tag, and the `AgentClinic` title
+- has exactly one `<h1>`, reading `AgentClinic`, inside `<main>` with the tagline
+- places the header, main, and footer in that order
+- links to `/styles.css`
 
-A second test must confirm that `GET /styles.css` returns status 200 with a CSS content type.
+They must also confirm that `GET /styles.css` returns status 200 with a CSS content type.
 
-To prove the test can fail, temporarily change the heading, see the test fail, then restore it.
+The tests in `tests/layout.test.tsx` must confirm that:
 
-- [x] The test fails when the heading is wrong.
+- `Header` shows the site name and adds no `<h1>`
+- `Main` wraps its children
+- `Footer` says that the clinic is fictional
+- `Layout` puts all page content inside `<main>` and uses each subcomponent once
+
+To prove the tests can fail, temporarily change the heading, see a test fail, then restore it.
+
+- [x] A test fails when the heading is wrong.
 
 ## Browser check
 
+These are manual because the tests cannot show them.
+
 - [ ] `npm run dev` starts without errors and logs its URL.
 - [ ] `http://localhost:3000` shows the heading and tagline, and the tab title is `AgentClinic`.
-- [ ] The page source has `lang="en"`, a character set, a viewport meta tag, and one `<h1>` inside `<main>`.
 - [ ] The page is styled, with a header above the content and a footer below it. It has no navigation or other content.
 - [ ] After editing `public/styles.css` and saving, a manual refresh shows the change. Restore it afterwards.
 - [ ] The browser console shows no errors from the page. A missing `favicon.ico` is acceptable.

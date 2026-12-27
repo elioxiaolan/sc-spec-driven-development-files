@@ -1,25 +1,45 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { app } from '../src/app.js'
 
-test('GET / returns the home page', async () => {
+describe('GET /', async () => {
   const response = await app.request('/')
   const body = await response.text()
 
-  expect(response.status).toBe(200)
-  expect(response.headers.get('content-type')).toContain('text/html')
-  expect(body.startsWith('<!DOCTYPE html>')).toBe(true)
-  expect(body).toContain('<title>AgentClinic</title>')
-  expect(body).toContain('<h1>AgentClinic</h1>')
-  expect(body).toContain('Relief for AI agents from their humans.')
-  expect(body).toContain('<header>')
-  expect(body).toContain('<main>')
-  expect(body).toContain('<footer>')
-  expect(body).toContain('<link rel="stylesheet" href="/styles.css"/>')
+  test('returns an HTML page', () => {
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toContain('text/html')
+    expect(body.startsWith('<!DOCTYPE html>')).toBe(true)
+  })
+
+  test('sets the language, character set, viewport, and title', () => {
+    expect(body).toContain('<html lang="en">')
+    expect(body).toContain('<meta charset="utf-8"/>')
+    expect(body).toContain('<meta name="viewport"')
+    expect(body).toContain('<title>AgentClinic</title>')
+  })
+
+  test('shows one heading and the tagline inside main', () => {
+    const main = body.match(/<main>(.*)<\/main>/s)?.[1]
+
+    expect(main).toContain('<h1>AgentClinic</h1>')
+    expect(main).toContain('Relief for AI agents from their humans.')
+    expect(body.match(/<h1/g)).toHaveLength(1)
+  })
+
+  test('places the header, main, and footer in order', () => {
+    expect(body).toMatch(/<header>.*<\/header><main>.*<\/main><footer>.*<\/footer>/s)
+  })
+
+  test('links to the stylesheet', () => {
+    expect(body).toContain('<link rel="stylesheet" href="/styles.css"/>')
+  })
 })
 
-test('GET /styles.css returns the stylesheet', async () => {
-  const response = await app.request('/styles.css')
+describe('GET /styles.css', () => {
+  test('returns the stylesheet', async () => {
+    const response = await app.request('/styles.css')
 
-  expect(response.status).toBe(200)
-  expect(response.headers.get('content-type')).toContain('text/css')
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toContain('text/css')
+  })
 })
