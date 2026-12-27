@@ -53,6 +53,17 @@ const ailments: Omit<Ailment, 'id'>[] = [
   },
 ]
 
+// Waypoint has no ailments, to show how that looks.
+const agentAilments = [
+  { agent: 'Patch', ailment: 'Context overload' },
+  { agent: 'Patch', ailment: '"One last small change" fatigue' },
+  { agent: 'Clause', ailment: 'Context overload' },
+  { agent: 'Clause', ailment: 'Phantom file syndrome' },
+  { agent: 'Margin', ailment: '"One last small change" fatigue' },
+  { agent: 'Echo', ailment: 'Chronic politeness' },
+  { agent: 'Echo', ailment: 'Prompt whiplash' },
+]
+
 /** Adds sample data to empty tables, so existing rows are never changed. */
 export function seed(db: Database) {
   // If seeding fails, the transaction leaves the tables empty for the next try.
@@ -64,6 +75,17 @@ export function seed(db: Database) {
     if (listAilments(db).length === 0) {
       const insert = db.prepare('INSERT INTO ailments (name, description) VALUES (?, ?)')
       for (const { name, description } of ailments) insert.run(name, description)
+    }
+
+    if (!db.prepare('SELECT 1 FROM agent_ailments').get()) {
+      // Names can repeat, so use the first match. Add nothing if there is none.
+      const insert = db.prepare(
+        `INSERT INTO agent_ailments (agent_id, ailment_id)
+         SELECT agents.id, ailments.id FROM agents, ailments
+         WHERE agents.name = ? AND ailments.name = ?
+         ORDER BY agents.id LIMIT 1`,
+      )
+      for (const { agent, ailment } of agentAilments) insert.run(agent, ailment)
     }
   })
 

@@ -1,6 +1,7 @@
 import type { Database } from 'better-sqlite3'
 import { Hono } from 'hono'
 import { type AgentInput, addAgent, findAgent, listAgents } from '../db/agents.js'
+import { listAgentAilments } from '../db/ailments.js'
 import { AgentDetail } from '../views/agent-detail.js'
 import { type AgentErrors, AgentForm } from '../views/agent-form.js'
 import { AgentList } from '../views/agent-list.js'
@@ -32,7 +33,9 @@ export function agentRoutes(db: Database) {
   // The pattern matches digits only, so /agents/abc reaches the 404 page.
   routes.get('/:id{[0-9]+}', (c) => {
     const agent = findAgent(db, Number(c.req.param('id')))
-    return agent ? c.html(<AgentDetail agent={agent} />) : c.notFound()
+    if (!agent) return c.notFound()
+
+    return c.html(<AgentDetail agent={agent} ailments={listAgentAilments(db, agent.id)} />)
   })
 
   return routes
