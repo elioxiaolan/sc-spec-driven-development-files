@@ -12,7 +12,7 @@ Phases follow the order in [TODO.md](../TODO.md), then close the gaps in [tech-s
 
 ## Setup
 
-- [ ] **Phase 1: Declare the Node version.** Add `engines` and `.nvmrc` for Node 22.12+, so the tests run for everyone.
+- [x] **Phase 1: Declare the Node version.** Add `engines` and `.nvmrc` for Node 22.12+ and 24, so the tests run for everyone.
 
 ## Now: Feedback form
 

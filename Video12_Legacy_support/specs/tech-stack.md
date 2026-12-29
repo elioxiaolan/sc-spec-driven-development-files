@@ -7,7 +7,7 @@ This describes the stack already in use. Build on it; adding or replacing a depe
 | Area | Choice |
 | --- | --- |
 | Language | TypeScript 5, strict mode |
-| Runtime | Node.js, 22.12 or later (see below) |
+| Runtime | Node.js 24 by default; 22.12+ in the 22 series also supported (see below) |
 | Web framework | Hono 4 on `@hono/node-server` |
 | Rendering | Server-side HTML with Hono JSX; no client-side framework |
 | Database | SQLite through `better-sqlite3` |
@@ -15,7 +15,7 @@ This describes the stack already in use. Build on it; adding or replacing a depe
 | Tests | Vitest 4 |
 | Development | `tsx` for running and watching |
 
-**Node version:** the locked version of Vite, which Vitest uses, requires Node 20.19+ or 22.12+. On Node 22.6 the tests fail to start. We standardize on 22.12 or later.
+**Node version:** the locked version of Vite, which Vitest uses, requires Node 20.19+ or 22.12+. We support `^22.12.0 || ^24.0.0`, declared in `package.json`. `.nvmrc` sets the default to 24, and `.npmrc` makes installation fail on any other version.
 
 ## Conventions
 
@@ -45,7 +45,6 @@ Each has a phase in [roadmap.md](roadmap.md).
 
 | Gap | Today |
 | --- | --- |
-| Node version | Not declared in the project |
 | CI | No automated checks on pull requests |
 | Lint and format | No tool configured |
 | Styling source | Pico CSS loads from the jsDelivr CDN |

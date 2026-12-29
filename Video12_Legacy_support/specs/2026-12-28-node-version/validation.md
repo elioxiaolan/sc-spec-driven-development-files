@@ -8,21 +8,21 @@ Run on Node 22.12.0 (the minimum) and on the latest Node 24. Use a separate copy
 
 | Check | Node 22.12.0 | Node 24 |
 | --- | --- | --- |
-| `npm ci` exits 0 | [ ] | [ ] |
-| `npm run typecheck` exits 0 | [ ] | [ ] |
-| `npm test` passes all tests (61 when this spec was written) | [ ] | [ ] |
+| `npm ci` exits 0 | [x] | [x] |
+| `npm run typecheck` exits 0 | [x] | [x] |
+| `npm test` passes all tests (61 when this spec was written) | [x] | [x] |
 
 ## Unsupported version
 
 On Node 22.6, starting without `node_modules`:
 
-- [ ] `npm ci` exits with an error.
-- [ ] The message includes `EBADENGINE`, the required range, and the actual version.
-- [ ] No `node_modules` directory is created.
+- [x] `npm ci` exits with an error.
+- [x] The message includes `EBADENGINE`, the required range, and the actual version.
+- [x] No `node_modules` directory is created.
 
 ## Review
 
-- [ ] `package.json`, `package-lock.json`, `.nvmrc`, `.npmrc`, `README.md`, and `specs/tech-stack.md` agree on the supported versions and default.
-- [ ] The lockfile diff contains no dependency version changes.
-- [ ] No files in `src/` or `tests/` changed.
-- [ ] Phase 1 is marked done in `specs/roadmap.md`.
+- [x] `package.json`, `package-lock.json`, `.nvmrc`, `.npmrc`, `README.md`, and `specs/tech-stack.md` agree on the supported versions and default.
+- [x] The lockfile diff contains no dependency version changes.
+- [x] No files in `src/` or `tests/` changed.
+- [x] Phase 1 is marked done in `specs/roadmap.md`.

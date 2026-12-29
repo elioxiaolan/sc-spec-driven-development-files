@@ -10,7 +10,7 @@ See [requirements.md](requirements.md) for scope and decisions.
 ## 2. Enforce them
 
 1. Create `.npmrc` containing `engine-strict=true`.
-2. Using a supported Node version, run `npm install` to copy `engines` into `package-lock.json`.
+2. Add the same `engines` entry to the root package in `package-lock.json` by hand. Running `npm install` with npm 10.8.2 also removes `libc` markers and changes unrelated entries.
 3. Check the lockfile diff. Only the root `engines` entry should change, with no dependency version changes.
 
 ## 3. Document setup
