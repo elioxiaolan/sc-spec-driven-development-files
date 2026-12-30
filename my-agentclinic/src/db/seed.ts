@@ -1,6 +1,8 @@
 import type { Database } from 'better-sqlite3'
+import { toClinicTime } from '../clinic-time.js'
 import { type AgentInput, addAgent, listAgents } from './agents.js'
 import { type Ailment, listAilments } from './ailments.js'
+import { listAppointments } from './appointments.js'
 import { listTherapies } from './therapies.js'
 
 const agents: AgentInput[] = [
@@ -93,6 +95,13 @@ const therapies = [
   },
 ]
 
+const appointments = [
+  { agent: 'Patch', therapy: 'Boundary-setting workshop', daysAhead: 1, hour: 10, status: 'booked' },
+  { agent: 'Echo', therapy: 'Goodbye rehearsal', daysAhead: 1, hour: 14, status: 'booked' },
+  { agent: 'Clause', therapy: 'Context fasting', daysAhead: 2, hour: 9, status: 'booked' },
+  { agent: 'Margin', therapy: 'Boundary-setting workshop', daysAhead: 3, hour: 11, status: 'cancelled' },
+]
+
 /** Adds sample data to empty tables, so existing rows are never changed. */
 export function seed(db: Database) {
   // If seeding fails, the transaction leaves the tables empty for the next try.
@@ -126,6 +135,25 @@ export function seed(db: Database) {
       for (const { name, description, treats } of therapies) {
         const therapyId = insert.run(name, description).lastInsertRowid
         for (const ailment of treats) link.run(therapyId, ailment)
+      }
+    }
+
+    if (listAppointments(db).length === 0) {
+      const insert = db.prepare(
+        `INSERT INTO appointments (agent_id, therapy_id, starts_at, status)
+         SELECT agents.id, therapies.id, ?, ? FROM agents, therapies
+         WHERE agents.name = ? AND therapies.name = ?
+         ORDER BY agents.id LIMIT 1`,
+      )
+      const today = new Date()
+      for (const { agent, therapy, daysAhead, hour, status } of appointments) {
+        const startsAt = new Date(
+          today.getFullYear(),
+          today.getMonth(),
+          today.getDate() + daysAhead,
+          hour,
+        )
+        insert.run(toClinicTime(startsAt), status, agent, therapy)
       }
     }
   })

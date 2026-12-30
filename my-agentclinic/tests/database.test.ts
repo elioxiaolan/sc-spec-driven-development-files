@@ -62,13 +62,15 @@ describe('seed data', () => {
     const db = openSeededDatabase()
     db.exec("UPDATE agents SET bio = 'Edited'")
     db.exec("UPDATE ailments SET description = 'Edited'")
-    const agents = listAgents(db)
-    const ailments = listAilments(db)
+    db.exec("UPDATE therapies SET description = 'Edited'")
+    db.exec("UPDATE appointments SET status = 'cancelled'")
+    const tables = ['agents', 'ailments', 'agent_ailments', 'therapies', 'ailment_therapies', 'appointments']
+    const readTables = () => tables.map((table) => db.prepare(`SELECT * FROM ${table}`).all())
+    const before = readTables()
 
     seed(db)
 
-    expect(listAgents(db)).toEqual(agents)
-    expect(listAilments(db)).toEqual(ailments)
+    expect(readTables()).toEqual(before)
   })
 
   test('can be completed after a failed attempt', () => {
@@ -85,6 +87,19 @@ describe('seed data', () => {
     seed(db)
 
     expect(listAgents(db)).toEqual(listAgents(openSeededDatabase()))
+  })
+})
+
+describe('foreign keys', () => {
+  test.each([
+    'INSERT INTO agent_ailments VALUES (9999, 1)',
+    'INSERT INTO agent_ailments VALUES (1, 9999)',
+    'INSERT INTO ailment_therapies VALUES (9999, 1)',
+    'INSERT INTO ailment_therapies VALUES (1, 9999)',
+    "INSERT INTO appointments VALUES (NULL, 9999, 1, '2027-01-04T10:00', 'booked')",
+    "INSERT INTO appointments VALUES (NULL, 1, 9999, '2027-01-04T10:00', 'booked')",
+  ])('reject %s', (sql) => {
+    expect(() => openSeededDatabase().exec(sql)).toThrow('FOREIGN KEY')
   })
 })
 
