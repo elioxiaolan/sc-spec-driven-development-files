@@ -3,8 +3,10 @@ import SQLite from 'better-sqlite3'
 import { expect, test } from 'vitest'
 import { listAgents } from '../src/db/agents.js'
 import { listAgentAilments, listAilments } from '../src/db/ailments.js'
+import { listAppointments } from '../src/db/appointments.js'
 import { migrate } from '../src/db/migrate.js'
 import { seed } from '../src/db/seed.js'
+import { listRecommendedTherapies, listTherapies } from '../src/db/therapies.js'
 
 const firstMigration = '001_create_agents_and_ailments.sql'
 
@@ -29,4 +31,7 @@ test('a phase 2 database keeps its data and gains the new samples', () => {
   // Sample links go to the first agent with a matching name.
   expect(listAgentAilments(db, 7).map((ailment) => ailment.id)).toEqual([3])
   expect(listAgentAilments(db, 8)).toEqual([])
+  expect(listTherapies(db).length).toBeGreaterThanOrEqual(5)
+  expect(listRecommendedTherapies(db, 7).length).toBeGreaterThan(0)
+  expect(listAppointments(db).map((appointment) => appointment.agentId)).toEqual([7])
 })

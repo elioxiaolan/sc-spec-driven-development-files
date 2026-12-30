@@ -31,6 +31,22 @@ describe('recommended therapies', () => {
     expect(section).toContain('Helps with: Context overload, Prompt whiplash</p>')
   })
 
+  test('link to the booking form with both choices made', async () => {
+    const { app, db } = createTestApp()
+    const id = addAgent(db, { name: 'Ping', role: 'Role', bio: 'Bio' })
+    const ailment = listAilments(db).find(({ name }) => name === 'Phantom file syndrome')!
+    const therapy = listTherapies(db).find(({ name }) => name === 'Attachment counseling')!
+    recordAilment(db, id, ailment.id)
+
+    const page = await (await app.request(`/agents/${id}`)).text()
+    expect(page).toContain(`href="/appointments/new?agent=${id}&amp;therapy=${therapy.id}"`)
+
+    const form = await (await app.request(`/appointments/new?agent=${id}&therapy=${therapy.id}`)).text()
+    expect(form.match(/ selected=""/g)).toHaveLength(2)
+    expect(form).toContain(`<option value="${id}" selected="">Ping`)
+    expect(form).toContain(`<option value="${therapy.id}" selected="">Attachment counseling`)
+  })
+
   test("name only the agent's own ailments", async () => {
     const { section } = await readAgentPage(['Prompt whiplash'])
 

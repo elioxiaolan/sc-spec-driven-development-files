@@ -72,6 +72,11 @@ export function AgentDetail({
               <h3>{therapy.name}</h3>
               <p>{therapy.description}</p>
               <p class="card-note">Helps with: {therapy.ailmentNames}</p>
+              <p>
+                <a href={`/appointments/new?agent=${agent.id}&therapy=${therapy.id}`}>
+                  Book {therapy.name}
+                </a>
+              </p>
             </li>
           ))}
         </ul>
