@@ -21,9 +21,10 @@ describe('Header', () => {
     expect(output).toContain('<a href="/agents">Agents</a>')
     expect(output).toContain('<a href="/ailments">Ailments</a>')
     expect(output).toContain('<a href="/therapies">Therapies</a>')
+    expect(output).toContain('<a href="/appointments">Appointments</a>')
   })
 
-  test.each(['/', '/agents', '/ailments', '/therapies'])('marks only %s as the current page', (path) => {
+  test.each(['/', '/agents', '/ailments', '/therapies', '/appointments'])('marks only %s as the current page', (path) => {
     const output = String(<Header currentPath={path} />)
 
     expect(output).toContain(`<a href="${path}" aria-current="page">`)
